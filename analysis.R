@@ -24,3 +24,19 @@ df_transformed %>%
   count(X2021_raw) %>%
   print()
 
+
+
+# 3. Remove only "ie", "null", "--", and NA values, then convert to numeric
+df_clean <- df_transformed %>%
+  filter(
+    !is.na(X2021_raw),
+    !tolower(X2021_raw) %in% c("ie", "null", "--", "na", "")
+  ) %>%
+  mutate(X2021 = as.numeric(X2021_raw)) %>%
+  select(Country, Region, Features, X2021)
+
+
+
+# 4. Inspect remaining Country entries (to verify observational units)
+print(nrow(df_clean))
+print(sort(unique(df_clean$Country)))
