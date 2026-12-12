@@ -12,3 +12,15 @@ df_transformed <- dataset %>%
   ) %>%
   filter(Features == "net generation") %>%
   select(Country, Region, Features, X2021_raw)
+
+
+
+# 2. Check missing and non-numeric values ("ie", "null", "--", etc.)
+df_transformed %>%
+  filter(
+    is.na(X2021_raw) | 
+      tolower(X2021_raw) %in% c("ie", "null", "--", "na", "")
+  ) %>%
+  count(X2021_raw) %>%
+  print()
+
