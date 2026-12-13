@@ -24,6 +24,16 @@ names(selected) <- c("Area", "Region", "Token")
 selected$Token <- trimws(selected$Token)
 print(head(selected))
 print(table(selected$Region))
-selected$NetImports2021 <- suppressWarnings(as.numeric(selected$Token))
-areas <- na.omit(selected[, c("Area", "Region", "NetImports2021")])
+
+unavailable <- c("", "--", "ie", "NA", "null")
+missing_value <- selected$Token %in% unavailable
+print(selected[missing_value, ], quote = TRUE)
+print(table(Region = selected$Region, Unavailable = missing_value))
+values <- selected$Token
+values[missing_value] <- NA
+selected$NetImports2021 <- as.numeric(values)
+areas <- selected[!missing_value, c("Area", "Region", "NetImports2021")]
+areas$Region <- factor(areas$Region, levels = regions)
 print(dim(areas))
+print(colSums(is.na(areas)))
+print(summary(areas$NetImports2021))
