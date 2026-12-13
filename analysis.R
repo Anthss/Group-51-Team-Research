@@ -96,7 +96,7 @@ ggsave("figures/net-generation-histograms.png", generation_histograms,
 
 # 6. Test the difference in mean generation for the two regions shown above.
 generation_test <- t.test(X2021 ~ Region, data = plot_data, alternative = "two.sided")
-print(generation_test),
+print(generation_test)
 
 # 7. Descriptive statistics for each region (2021 net generation, TWh).
 region_summary <- plot_data %>%
