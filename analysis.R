@@ -115,3 +115,8 @@ normality_check <- plot_data %>%
     shapiro_p = shapiro.test(X2021)$p.value
   )
 print(normality_check)
+
+
+# 9. Robustness check: Wilcoxon rank-sum (Mann-Whitney U) test, which does not assume normality.
+wilcox_test <- wilcox.test(X2021 ~ Region, data = plot_data, exact = FALSE)
+print(wilcox_test)
