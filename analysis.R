@@ -106,3 +106,12 @@ region_summary <- plot_data %>%
     sd = sd(X2021), min = min(X2021), max = max(X2021)
   )
 print(region_summary)
+
+# 8. Check normality within each region (Shapiro-Wilk) to support the choice of test.
+normality_check <- plot_data %>%
+  group_by(Region) %>%
+  summarise(
+    shapiro_W = shapiro.test(X2021)$statistic,
+    shapiro_p = shapiro.test(X2021)$p.value
+  )
+print(normality_check)
