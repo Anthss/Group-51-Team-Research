@@ -12,8 +12,10 @@ str(global)
 print(unique(global$Features))
 print(unique(global$Region))
 print(sum(is.na(global)))
+unavailable <- c("", "--", "ie", "NA", "null")
+print(table(Unavailable2021 = trimws(global[["2021"]]) %in% unavailable))
 
-# 3. Net import cleaning and selection ----
+# 3. Cleaning and selection ----
 global$Country <- trimws(global$Country)
 global$Region <- trimws(global$Region)
 global$Features <- trimws(global$Features)
@@ -25,10 +27,8 @@ selected$Token <- trimws(selected$Token)
 print(head(selected))
 print(table(selected$Region))
 print(anyDuplicated(selected$Area))
-stopifnot(!anyNA(selected$Area), all(nzchar(selected$Area)),
-          !anyDuplicated(selected$Area))
+stopifnot(!anyDuplicated(selected$Area), all(nzchar(selected$Area)))
 
-unavailable <- c("", "--", "ie", "NA", "null")
 missing_value <- selected$Token %in% unavailable
 print(selected[missing_value, ], quote = TRUE)
 print(table(Region = selected$Region, Unavailable = missing_value))
@@ -43,3 +43,8 @@ print(dim(areas))
 print(colSums(is.na(areas)))
 print(summary(areas$NetImports2021))
 stopifnot(!anyNA(areas), !anyDuplicated(areas$Area))
+
+# 4. Classification ----
+status <- ifelse(areas$NetImports2021 >= 0, "Net importer", "Non-net-importer")
+areas$Status <- factor(status, levels = c("Net importer", "Non-net-importer"))
+print(head(areas))
