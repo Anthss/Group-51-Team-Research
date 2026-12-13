@@ -35,8 +35,11 @@ print(table(Region = selected$Region, Unavailable = missing_value))
 values <- selected$Token
 values[missing_value] <- NA
 selected$NetImports2021 <- as.numeric(values)
+# Stop if conversion lost an unexpected entry.
+stopifnot(all(is.finite(selected$NetImports2021[!missing_value])))
 areas <- selected[!missing_value, c("Area", "Region", "NetImports2021")]
 areas$Region <- factor(areas$Region, levels = regions)
 print(dim(areas))
 print(colSums(is.na(areas)))
 print(summary(areas$NetImports2021))
+stopifnot(!anyNA(areas), !anyDuplicated(areas$Area))
