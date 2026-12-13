@@ -48,3 +48,17 @@ stopifnot(!anyNA(areas), !anyDuplicated(areas$Area))
 status <- ifelse(areas$NetImports2021 >= 0, "Net importer", "Non-net-importer")
 areas$Status <- factor(status, levels = c("Net importer", "Non-net-importer"))
 print(head(areas))
+
+# 5. Descriptive statistics ----
+print(table(areas$Region))
+observed <- table(Region = areas$Region, Status = areas$Status)
+print(observed)
+# Each row uses its own regional denominator.
+proportions <- prop.table(observed, margin = 1)
+percentages <- 100 * proportions
+print(proportions)
+print(round(percentages, 2))
+difference <- proportions["Europe", "Net importer"] - proportions["Africa", "Net importer"]
+cat("Difference in proportions (Europe minus Africa)", difference, "\n")
+cat("Difference in percentage points", round(100 * difference, 2), "\n")
+
