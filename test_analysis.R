@@ -1,6 +1,6 @@
 library(tidyverse)
 
-dataset <- read.csv("Global Electricity Statistics.csv", stringsAsFactors = FALSE)
+dataset <- read.csv("Global.csv", stringsAsFactors = FALSE)
 
 # 1. Filter for 2021 net generation
 df_transformed <- dataset %>%
