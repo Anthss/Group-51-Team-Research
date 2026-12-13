@@ -12,4 +12,3 @@ str(global)
 print(unique(global$Features))
 print(unique(global$Region))
 print(sum(is.na(global)))
-
