@@ -24,6 +24,9 @@ names(selected) <- c("Area", "Region", "Token")
 selected$Token <- trimws(selected$Token)
 print(head(selected))
 print(table(selected$Region))
+print(anyDuplicated(selected$Area))
+stopifnot(!anyNA(selected$Area), all(nzchar(selected$Area)),
+          !anyDuplicated(selected$Area))
 
 unavailable <- c("", "--", "ie", "NA", "null")
 missing_value <- selected$Token %in% unavailable
