@@ -99,9 +99,22 @@ dev.off()
 
 # 7. Equality of regional importer proportions ----
 # H0: the proportions are equal. H1: they differ.
-pearson <- chisq.test(observed)
-print(pearson)
+alpha <- 0.05
+pearson <- chisq.test(observed, correct = FALSE)
+print(pearson$observed)
 print(pearson$expected)
+print(pearson, digits = 11)
+print(pearson$statistic, digits = 12)
+print(pearson$parameter)
+print(pearson$p.value, digits = 12)
+if (pearson$p.value < alpha) {
+  cat("Reject H0 at alpha =", alpha, "\n")
+} else {
+  cat("Fail to reject H0 at alpha =", alpha, "\n")
+}
+yates <- chisq.test(observed, correct = TRUE)
+print(yates, digits = 11)
+cat("Yates check rejects H0 at the same alpha:", yates$p.value < alpha, "\n")
 fisher <- fisher.test(observed)
 print(fisher)
 
