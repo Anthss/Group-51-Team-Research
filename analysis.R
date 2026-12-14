@@ -103,6 +103,7 @@ alpha <- 0.05
 pearson <- chisq.test(observed, correct = FALSE)
 print(pearson$observed)
 print(pearson$expected)
+stopifnot(all(pearson$expected >= 5))
 print(pearson, digits = 11)
 print(pearson$statistic, digits = 12)
 print(pearson$parameter)
@@ -115,6 +116,5 @@ if (pearson$p.value < alpha) {
 yates <- chisq.test(observed, correct = TRUE)
 print(yates, digits = 11)
 cat("Yates check rejects H0 at the same alpha:", yates$p.value < alpha, "\n")
-fisher <- fisher.test(observed)
-print(fisher)
+cat("Independence and random sampling are unverified. Interpret inference conditionally.\n")
 
