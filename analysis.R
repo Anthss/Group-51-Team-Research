@@ -67,5 +67,5 @@ cat("Difference in percentage points", round(100 * difference, 2), "\n")
 balances <- table(Region = areas$Region, Sign = areas$Sign)
 balance_percent <- 100 * prop.table(balances, 1)
 print(balances)
-print(round(balance_percent, 2))
+print(round(balance_percent, 2)
 
