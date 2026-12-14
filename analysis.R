@@ -48,6 +48,8 @@ stopifnot(!anyNA(areas), !anyDuplicated(areas$Area))
 # Only a positive balance means net importer. Zero and negative balances both stay.
 status <- ifelse(areas$NetImports2021 > 0, "Net importer", "Non-net-importer")
 areas$Status <- factor(status, levels = c("Net importer", "Non-net-importer"))
+areas$Sign <- factor(sign(areas$NetImports2021), levels = -1:1,
+                     labels = c("Negative", "Zero", "Positive"))
 print(head(areas))
 
 # 5. Descriptive statistics ----
@@ -62,4 +64,8 @@ print(round(percentages, 2))
 difference <- proportions["Europe", "Net importer"] - proportions["Africa", "Net importer"]
 cat("Difference in proportions (Europe minus Africa)", difference, "\n")
 cat("Difference in percentage points", round(100 * difference, 2), "\n")
+balances <- table(Region = areas$Region, Sign = areas$Sign)
+balance_percent <- 100 * prop.table(balances, 1)
+print(balances)
+print(round(balance_percent, 2))
 
