@@ -1,4 +1,5 @@
 # 7COM1079 | Net electricity importer status in Africa and Europe
+# Run the sections in order from the folder containing Global.csv.
 
 # 1. Data import ----
 # Keep the original year headings and unavailable entries for inspection.
@@ -80,12 +81,41 @@ plot_status <- function() {
 }
 
 plot_balance <- function() {
-  barplot(t(balance_percent), beside = FALSE, ylim = c(0, 100),
-          main = "Net electricity imports by sign, 2021",
-          xlab = "Region", ylab = "Reporting areas (%)", las = 1,
-          col = c("#AC4823", "#F3CE63", "#12658A"), border = NA, legend.text = TRUE,
-          args.legend = list(x = "top", inset = c(0, -0.09), xpd = NA,
-                             horiz = TRUE, bty = "n", cex = 0.8))
+  
+  values <- t(balance_percent)
+  
+  positions <- barplot(
+    values,
+    beside = FALSE,
+    ylim = c(0, 110),
+    main = "Net electricity imports by sign, 2021",
+    xlab = "Region",
+    ylab = "Reporting areas (%)",
+    las = 1,
+    col = c("#AC4823", "#F3CE63", "#12658A"),
+    border = NA,
+    legend.text = TRUE,
+    args.legend = list(
+      x = "top",
+      horiz = TRUE,
+      bty = "n",
+      cex = 0.8
+    )
+  )
+  
+  # Calculate the midpoint of each stacked segment
+  midpoints <- apply(values, 2, cumsum) - values / 2
+  
+  # Add percentage labels inside each segment
+  text(
+    x = rep(positions, each = nrow(values)),
+    y = as.vector(midpoints),
+    labels = sprintf("%.1f%%", as.vector(values)),
+    col = rep(c("white", "black", "white"),
+              times = ncol(values)),
+    font = 2,
+    cex = 1
+  )
 }
 
 if (interactive()) plot_status()
@@ -134,10 +164,18 @@ sensitivity <- data.frame(Scenario = rep(c("A", "B", "C"), each = 2),
                           Percent = shares, EuropeMinusAfricaPP = rep(gaps, each = 2))
 print(sensitivity, row.names = FALSE)
 
-# Save the tables.
-write.csv(areas, "analytical.csv", row.names = FALSE)
-write.csv(observed, "frequencies.csv")
-write.csv(round(percentages, 2), "percentages.csv")
-write.csv(pearson$expected, "expected_frequencies.csv")
-write.csv(balances, "balance_counts.csv")
-write.csv(sensitivity, "territorial_sensitivity.csv", row.names = FALSE)
+# Save the tables with region labels and the original column headings.
+totals <- addmargins(observed, FUN = list(Total = sum), quiet = TRUE)
+percent_table <- round(cbind(percentages, Total = rowSums(percentages)), 2)
+
+writeable_csv <- function(){
+  write.csv(areas, "analytical.csv", row.names = FALSE)
+  write.csv(data.frame(Region = rownames(totals), unclass(totals), check.names = FALSE),
+            "frequencies.csv", row.names = FALSE)
+  write.csv(data.frame(Region = regions, percent_table, check.names = FALSE),
+            "percentages.csv", row.names = FALSE)
+  write.csv(data.frame(Region = regions, pearson$expected, check.names = FALSE),
+            "expected_frequencies.csv", row.names = FALSE)
+  write.csv(data.frame(Region = regions, unclass(balances)), "balance_counts.csv", row.names = FALSE)
+  write.csv(sensitivity, "territorial_sensitivity.csv", row.names = FALSE)
+}
