@@ -99,9 +99,45 @@ dev.off()
 
 # 7. Equality of regional importer proportions ----
 # H0: the proportions are equal. H1: they differ.
-pearson <- chisq.test(observed)
-print(pearson)
+alpha <- 0.05
+pearson <- chisq.test(observed, correct = FALSE)
+print(pearson$observed)
 print(pearson$expected)
-fisher <- fisher.test(observed)
-print(fisher)
+stopifnot(all(pearson$expected >= 5))
+print(pearson, digits = 11)
+print(pearson$statistic, digits = 12)
+print(pearson$parameter)
+print(pearson$p.value, digits = 12)
+if (pearson$p.value < alpha) {
+  cat("Reject H0 at alpha =", alpha, "\n")
+} else {
+  cat("Fail to reject H0 at alpha =", alpha, "\n")
+}
+yates <- chisq.test(observed, correct = TRUE)
+print(yates, digits = 11)
+cat("Yates check rejects H0 at the same alpha:", yates$p.value < alpha, "\n")
+cat("Independence and random sampling are unverified. Interpret inference conditionally.\n")
 
+# 8. Territorial sensitivity (descriptive only) ----
+# A includes all areas. B retains UN members. C adds Kosovo back to B.
+exceptions <- c("Saint Helena", "Western Sahara", "Faroe Islands", "Gibraltar", "Kosovo")
+stopifnot(all(exceptions %in% areas$Area))
+members <- subset(areas, !Area %in% exceptions)
+with_kosovo <- subset(areas, !Area %in% exceptions | Area == "Kosovo")
+counts <- rbind(observed, table(members$Region, members$Status),
+                table(with_kosovo$Region, with_kosovo$Status))
+shares <- 100 * prop.table(counts, 1)[, "Net importer"]
+gaps <- shares[rownames(counts) == "Europe"] - shares[rownames(counts) == "Africa"]
+sensitivity <- data.frame(Scenario = rep(c("A", "B", "C"), each = 2),
+                          Region = rownames(counts), Importers = counts[, 1],
+                          Other = counts[, 2], Total = rowSums(counts),
+                          Percent = shares, EuropeMinusAfricaPP = rep(gaps, each = 2))
+print(sensitivity, row.names = FALSE)
+
+# Save the tables.
+write.csv(areas, "analytical.csv", row.names = FALSE)
+write.csv(observed, "frequencies.csv")
+write.csv(round(percentages, 2), "percentages.csv")
+write.csv(pearson$expected, "expected_frequencies.csv")
+write.csv(balances, "balance_counts.csv")
+write.csv(sensitivity, "territorial_sensitivity.csv", row.names = FALSE)
