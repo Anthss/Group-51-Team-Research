@@ -69,3 +69,39 @@ balance_percent <- 100 * prop.table(balances, 1)
 print(balances)
 print(round(balance_percent, 2))
 
+# 6. Regional bar charts ----
+# Transpose so the columns are regions. Reuse each chart for screen and file.
+plot_status <- function() {
+  barplot(t(percentages), beside = TRUE, ylim = c(0, 100),
+          main = "Net electricity importer status by region, 2021",
+          xlab = "Region", ylab = "Reporting areas (%)", las = 1,
+          col = c("#12658A", "#AC4823"), border = NA, legend.text = TRUE,
+          args.legend = list(x = "top", horiz = TRUE, bty = "n", cex = 0.85))
+}
+
+plot_balance <- function() {
+  barplot(t(balance_percent), beside = FALSE, ylim = c(0, 100),
+          main = "Net electricity imports by sign, 2021",
+          xlab = "Region", ylab = "Reporting areas (%)", las = 1,
+          col = c("#AC4823", "#F3CE63", "#12658A"), border = NA, legend.text = TRUE,
+          args.legend = list(x = "top", inset = c(0, -0.09), xpd = NA,
+                             horiz = TRUE, bty = "n", cex = 0.8))
+}
+
+if (interactive()) plot_status()
+png("importer_status.png", width = 2800, height = 1840, res = 400, pointsize = 11)
+plot_status()
+dev.off()
+if (interactive()) plot_balance()
+png("import_sign.png", width = 2800, height = 1840, res = 400, pointsize = 11)
+plot_balance()
+dev.off()
+
+# 7. Equality of regional importer proportions ----
+# H0: the proportions are equal. H1: they differ.
+pearson <- chisq.test(observed)
+print(pearson)
+print(pearson$expected)
+fisher <- fisher.test(observed)
+print(fisher)
+
