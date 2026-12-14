@@ -45,7 +45,8 @@ print(summary(areas$NetImports2021))
 stopifnot(!anyNA(areas), !anyDuplicated(areas$Area))
 
 # 4. Classification ----
-status <- ifelse(areas$NetImports2021 >= 0, "Net importer", "Non-net-importer")
+# Only a positive balance means net importer. Zero and negative balances both stay.
+status <- ifelse(areas$NetImports2021 > 0, "Net importer", "Non-net-importer")
 areas$Status <- factor(status, levels = c("Net importer", "Non-net-importer"))
 print(head(areas))
 
