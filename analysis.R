@@ -134,3 +134,10 @@ sensitivity <- data.frame(Scenario = rep(c("A", "B", "C"), each = 2),
                           Percent = shares, EuropeMinusAfricaPP = rep(gaps, each = 2))
 print(sensitivity, row.names = FALSE)
 
+# Save the tables.
+write.csv(areas, "analytical.csv", row.names = FALSE)
+write.csv(observed, "frequencies.csv")
+write.csv(round(percentages, 2), "percentages.csv")
+write.csv(pearson$expected, "expected_frequencies.csv")
+write.csv(balances, "balance_counts.csv")
+write.csv(sensitivity, "territorial_sensitivity.csv", row.names = FALSE)
