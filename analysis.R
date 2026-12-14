@@ -84,7 +84,8 @@ plot_balance <- function() {
           main = "Net electricity imports by sign, 2021",
           xlab = "Region", ylab = "Reporting areas (%)", las = 1,
           col = c("#AC4823", "#F3CE63", "#12658A"), border = NA, legend.text = TRUE,
-          args.legend = list(x = "top", horiz = TRUE, bty = "n", cex = 0.8))
+          args.legend = list(x = "top", inset = c(0, -0.09), xpd = NA,
+                             horiz = TRUE, bty = "n", cex = 0.8))
 }
 
 if (interactive()) plot_status()
