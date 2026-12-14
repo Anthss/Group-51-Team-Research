@@ -118,3 +118,16 @@ print(yates, digits = 11)
 cat("Yates check rejects H0 at the same alpha:", yates$p.value < alpha, "\n")
 cat("Independence and random sampling are unverified. Interpret inference conditionally.\n")
 
+# 8. Territorial sensitivity (descriptive only) ----
+# A includes all areas. B retains UN members.
+exceptions <- c("Saint Helena", "Western Sahara", "Faroe Islands", "Gibraltar", "Kosovo")
+members <- subset(areas, !Area %in% exceptions)
+counts <- rbind(observed, table(members$Region, members$Status))
+shares <- 100 * prop.table(counts, 1)[, "Net importer"]
+gaps <- shares[rownames(counts) == "Europe"] - shares[rownames(counts) == "Africa"]
+sensitivity <- data.frame(Scenario = rep(c("A", "B"), each = 2),
+                          Region = rownames(counts), Importers = counts[, 1],
+                          Other = counts[, 2], Total = rowSums(counts),
+                          Percent = shares, EuropeMinusAfricaPP = rep(gaps, each = 2))
+print(sensitivity, row.names = FALSE)
+
