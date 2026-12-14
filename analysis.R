@@ -79,8 +79,20 @@ plot_status <- function() {
           args.legend = list(x = "top", horiz = TRUE, bty = "n", cex = 0.85))
 }
 
+plot_balance <- function() {
+  barplot(t(balance_percent), beside = FALSE, ylim = c(0, 100),
+          main = "Net electricity imports by sign, 2021",
+          xlab = "Region", ylab = "Reporting areas (%)", las = 1,
+          col = c("#AC4823", "#F3CE63", "#12658A"), border = NA, legend.text = TRUE,
+          args.legend = list(x = "top", horiz = TRUE, bty = "n", cex = 0.8))
+}
+
 if (interactive()) plot_status()
 png("importer_status.png", width = 2800, height = 1840, res = 400, pointsize = 11)
 plot_status()
+dev.off()
+if (interactive()) plot_balance()
+png("import_sign.png", width = 2800, height = 1840, res = 400, pointsize = 11)
+plot_balance()
 dev.off()
 
