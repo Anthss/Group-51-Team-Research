@@ -91,6 +91,7 @@ plot_balance <- function() {
     main = "Net electricity imports by sign, 2021",
     xlab = "Region",
     ylab = "Reporting areas (%)",
+    names.arg = paste0(regions, " (n = ", rowSums(observed), ")"),
     las = 1,
     col = c("#AC4823", "#F3CE63", "#12658A"),
     border = NA,
@@ -106,7 +107,7 @@ plot_balance <- function() {
   # Calculate the midpoint of each stacked segment
   midpoints <- apply(values, 2, cumsum) - values / 2
   
-  # Add percentage labels inside each segment
+  # Add percentage labels
   text(
     x = rep(positions, each = nrow(values)),
     y = as.vector(midpoints),
