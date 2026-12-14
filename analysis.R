@@ -97,3 +97,11 @@ png("import_sign.png", width = 2800, height = 1840, res = 400, pointsize = 11)
 plot_balance()
 dev.off()
 
+# 7. Equality of regional importer proportions ----
+# H0: the proportions are equal. H1: they differ.
+pearson <- chisq.test(observed)
+print(pearson)
+print(pearson$expected)
+fisher <- fisher.test(observed)
+print(fisher)
+
