@@ -67,5 +67,20 @@ cat("Difference in percentage points", round(100 * difference, 2), "\n")
 balances <- table(Region = areas$Region, Sign = areas$Sign)
 balance_percent <- 100 * prop.table(balances, 1)
 print(balances)
-print(round(balance_percent, 2)
+print(round(balance_percent, 2))
+
+# 6. Regional bar charts ----
+# Transpose so the columns are regions. Reuse each chart for screen and file.
+plot_status <- function() {
+  barplot(t(percentages), beside = TRUE, ylim = c(0, 100),
+          main = "Net electricity importer status by region, 2021",
+          xlab = "Region", ylab = "Reporting areas (%)", las = 1,
+          col = c("#12658A", "#AC4823"), border = NA, legend.text = TRUE,
+          args.legend = list(x = "top", horiz = TRUE, bty = "n", cex = 0.85))
+}
+
+if (interactive()) plot_status()
+png("importer_status.png", width = 2800, height = 1840, res = 400, pointsize = 11)
+plot_status()
+dev.off()
 
